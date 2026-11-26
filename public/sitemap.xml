@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Regenerated with the configured VITE_SITE_URL by scripts/postbuild.mjs on every build. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://linklens.in/</loc></url>
+  <url><loc>https://linklens.in/features</loc></url>
+  <url><loc>https://linklens.in/how-it-works</loc></url>
+  <url><loc>https://linklens.in/privacy</loc></url>
+  <url><loc>https://linklens.in/use-cases</loc></url>
+  <url><loc>https://linklens.in/shortcuts</loc></url>
+  <url><loc>https://linklens.in/faq</loc></url>
+  <url><loc>https://linklens.in/contact</loc></url>
+</urlset>

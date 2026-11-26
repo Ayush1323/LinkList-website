@@ -1,0 +1,2 @@
+# Netlify / Cloudflare Pages: pre-rendered routes are served as files; everything else falls back to the SPA 404.
+/*  /404.html  404
