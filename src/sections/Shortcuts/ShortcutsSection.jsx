@@ -46,7 +46,7 @@ export default function ShortcutsSection({ id = 'shortcuts', compact = false }) 
   return (
     <section ref={ref} id={id} className="section section-light scroll-mt-20" aria-labelledby={`${id}-title`}>
       <div className="container-x">
-        {!compact && <SectionHeading id={`${id}-title`} eyebrow="Keyboard shortcuts" title="Your Workflow, One Shortcut Away." lead="Every tool has a key. Pick one — or press it right now — to see exactly what it opens." />}
+        {!compact && <SectionHeading id={`${id}-title`} eyebrow="Keyboard shortcuts" title="Your Workflow, One Shortcut Away." lead="Every tool has a key. Pick one - or press it right now - to see exactly what it opens." />}
         {compact && <h2 id={`${id}-title`} className="sr-only">Keyboard shortcuts</h2>}
         <div className={`${compact ? '' : 'mt-14'} grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10`}>
           {/* ---------- preview of the selected shortcut ---------- */}
@@ -66,7 +66,7 @@ export default function ShortcutsSection({ id = 'shortcuts', compact = false }) 
                 <img key={sel.img} src={imgSrc(sel)} width="1600" height="1000" loading="lazy" decoding="async" className="sc-fade absolute inset-0 h-full w-full object-cover"
                   alt={`${sel.tool}: ${sel.what}`} />
               </div>
-              <p className="px-5 py-4 text-[15.5px] leading-relaxed text-slate-600 sm:px-6"><b className="font-semibold text-slate-900">What it does — </b>{sel.what}</p>
+              <p className="px-5 py-4 text-[15.5px] leading-relaxed text-slate-600 sm:px-6"><b className="font-semibold text-slate-900">What it does - </b>{sel.what}</p>
             </div>
 
             {/* compact keyboard: the keys of the selected shortcut light up */}

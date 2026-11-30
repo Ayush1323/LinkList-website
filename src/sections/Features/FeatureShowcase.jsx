@@ -68,9 +68,9 @@ function TextUtilsBlock() {
       <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-20">
         <FeatureCopy tool={tool} tone="light" />
         <div data-fv className="relative">
-          <div aria-hidden="true" className="absolute -inset-6 rounded-[32px] bg-gradient-to-br from-indigo-200/60 via-sky-100 to-violet-200/60 blur-2xl" />
+          <div aria-hidden="true" className="absolute -inset-6 rounded-[32px] bg-gradient-to-br from-indigo-200/60 via-sky-100 to-violet-200/60 glow" />
           <TextUtilsWidget style={{ width: '100%' }} />
-          <p className="relative mt-4 text-center text-sm text-slate-500">This panel is live — select part of the text to change only that part.</p>
+          <p className="relative mt-4 text-center text-sm text-slate-500">This panel is live - select part of the text to change only that part.</p>
         </div>
       </div>
     </section>
@@ -84,11 +84,11 @@ function SeoBlock() {
     <div ref={ref} id="seo" className="grid grid-cols-[minmax(0,1fr)] scroll-mt-28 items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
       <FeatureCopy tool={tool} />
       <div data-fv className="relative min-w-0">
-        <div aria-hidden="true" className="absolute -inset-8 rounded-full bg-indigo-600/20 blur-3xl" />
+        <div aria-hidden="true" className="absolute -inset-8 rounded-full bg-indigo-600/20 glow" />
         <div className="relative mx-auto" style={{ maxWidth: 560, height: 470 }}>
           <SeoWidget style={{ inset: 0 }} />
         </div>
-        <p className="relative mt-4 text-center text-sm text-slate-500">Live demo with sample data — switch tabs with the buttons, ← → or [ ].</p>
+        <p className="relative mt-4 text-center text-sm text-slate-500">Live demo with sample data - switch tabs with the buttons, ← → or [ ].</p>
       </div>
     </div>
   );
@@ -99,7 +99,7 @@ export default function FeatureShowcase() {
     <div id="features" className="scroll-mt-20">
       <section className="section section-navy" aria-labelledby="features-title">
         <div className="container-x">
-          <SectionHeading id="features-title" eyebrow="Features" title="Ten tools. One hover away." lead="Each tool does one job well — and they all share the same calm, on-page interface." />
+          <SectionHeading id="features-title" eyebrow="Features" title="Ten tools. One hover away." lead="Copy text, cards and sections, inspect links, fonts and colours, measure spacing, capture screenshots and audit SEO. Each tool does one job well, right on the page." />
           <div className="mt-20 space-y-28 lg:space-y-40">
             <FeatureRow id="text-picker" />
             <FeatureRow id="card-extractor" reverse />

@@ -7,7 +7,7 @@ import SceneView from '../../mockups/SceneView';
 import { gsap, Flip, reducedMotion, registerGsap } from '../../animations/animationConfig';
 
 /**
- * "One Extension. Endless Possibilities." — pick a tool on the right, the simulated page on the left
+ * "One Extension. Endless Possibilities." - pick a tool on the right, the simulated page on the left
  * shows it working. Text Utils and SEO Analyzer are fully interactive.
  */
 export default function ProductDemo({ id = 'demo', heading = true }) {
@@ -36,8 +36,14 @@ export default function ProductDemo({ id = 'demo', heading = true }) {
       gsap.fromTo(preview.current.parentElement.querySelectorAll('[data-demo-copy] > *'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.5 });
     }
     // keep the active chip visible in the horizontal list on small screens
-    const btn = list.current?.querySelector(`[data-tool="${active}"]`);
-    if (btn && window.innerWidth < 1024) btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    // (scrolls only the chip strip sideways: scrollIntoView would also drag the whole page down to the demo)
+    const strip = list.current;
+    const btn = strip?.querySelector(`[data-tool="${active}"]`);
+    if (btn && window.innerWidth < 1024 && strip.scrollWidth > strip.clientWidth) {
+      const b = btn.getBoundingClientRect();
+      const left = strip.scrollLeft + b.left - strip.getBoundingClientRect().left - (strip.clientWidth - b.width) / 2;
+      strip.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
   }, [active]);
 
   const onKey = (e) => {
@@ -55,7 +61,7 @@ export default function ProductDemo({ id = 'demo', heading = true }) {
       <div aria-hidden="true" className="orb left-1/2 top-24 h-[420px] w-[720px] -translate-x-1/2 bg-indigo-700/25" />
       <div className="container-x relative">
         {heading && (
-          <SectionHeading id="demo-title" eyebrow="Interactive demo" title="One Extension. Endless Possibilities." lead="Pick a tool and watch it work on a sample page. Text Utilities and the SEO Analyzer are live — try them." />
+          <SectionHeading id="demo-title" eyebrow="Interactive demo" title="One Extension. Endless Possibilities." lead="Pick a tool and watch it work on a sample page. Text Utilities and the SEO Analyzer are live - try them." />
         )}
         {!heading && <h2 id="demo-title" className="sr-only">Interactive demo</h2>}
 

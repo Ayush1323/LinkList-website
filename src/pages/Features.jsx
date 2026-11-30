@@ -18,7 +18,7 @@ export default function Features() {
   useSeo(PAGES['/features']);
   return (
     <>
-      <PageHeader crumb="Features" eyebrow="Features" title="Every Tool, In Detail." lead="Ten focused tools that work on the page you are already looking at. Here is what each one does — and what it does not." />
+      <PageHeader eyebrow="Features" title="Every Tool to Inspect & Copy a Website." lead="Ten focused tools that work on the page you are already looking at: copy text, inspect fonts, colours and spacing, check links, take screenshots and audit SEO. Here is what each one does - and what it does not." />
       <div className="container-x -mt-4 mb-16">
         <img src="/assets/images/product-overview.webp" width="1920" height="1200" loading="lazy" decoding="async" className="mx-auto w-full max-w-5xl rounded-3xl ring-1 ring-white/10" alt="Several LinkLens tools at once: the Card Extractor, the typography inspector, the Dimensions box model and the SEO Analyzer with a score of 82." />
       </div>
@@ -51,7 +51,7 @@ export default function Features() {
               ['Plain, Rich or Markdown', 'Rich text is written as text/html and text/plain together, so each app picks what it supports. Links become [text](url) in Markdown.'],
               ['Sanitized HTML', 'Copied HTML passes an allow-list sanitizer: no scripts, event handlers, inline styles or javascript:/data: links.'],
               ['Local copy history', 'The last 25 copies (content, type, domain, time) in local extension storage. Re-copy, delete, clear or turn it off.'],
-              ['Preview before copying', 'A structured preview with character and block counts and per-part copy, or instant copy — your choice in Settings.'],
+              ['Preview before copying', 'A structured preview with character and block counts and per-part copy, or instant copy - your choice in Settings.'],
               ['Eight themes', 'Indigo, Ocean, Mint, Emerald, Teal, Violet, Rose and Moss recolour the popup, settings and every on-page tool instantly.'],
               ['Parent / child selection', <>Picked the wrong element? <Keys keys={['Alt', '↑']} size="sm" /> and <Keys keys={['Alt', '↓']} size="sm" /> move the selection.</>],
             ].map(([k, v]) => (

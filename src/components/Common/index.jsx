@@ -10,14 +10,11 @@ export function Logo({ size = 34, withWord = true, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="logo-mark shrink-0">
-        <defs>
-          <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6366F1" /><stop offset="1" stopColor="#38BDF8" /></linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="16" fill="url(#lg-a)" />
-        <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="rgba(255,255,255,.25)" />
-        <circle cx="29" cy="29" r="14" fill="none" stroke="#fff" strokeWidth="5" />
-        <path d="M39.5 39.5L50 50" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-        <path d="M24 21.5l11 5-4.4 1.6-1.6 4.4z" fill="#fff" />
+        <rect width="64" height="64" rx="13" fill="#4F46E5" />
+        <circle cx="31.3" cy="29.6" r="19.5" fill="none" stroke="#fff" strokeWidth="5" />
+        <path d="M40.6 39.2L52.4 51" stroke="#fff" strokeWidth="6.6" strokeLinecap="round" />
+        <circle cx="31.3" cy="29.6" r="17" fill="#4F46E5" />
+        <path d="M25.4 22.6L40.2 29.2 35.4 31.9 39.6 36.7 37.7 39 33.3 34.4 29.4 38.6Z" fill="#fff" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
       </svg>
       {withWord && <span className="font-display text-[19px] font-extrabold tracking-tight">Link<span className="grad-text">Lens</span></span>}
     </span>

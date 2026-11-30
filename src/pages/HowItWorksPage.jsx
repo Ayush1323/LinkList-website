@@ -10,9 +10,9 @@ import { InstallButton } from '../components/Buttons';
 const GUIDE = [
   { t: 'Add LinkLens to Chrome', b: <>Install the extension (Chrome 111 or newer) and pin it to the toolbar so the icon is one click away.</> },
   { t: 'Open a regular website', b: <>LinkLens works on normal web pages. Chrome blocks every extension on <code>chrome://</code> pages and the Chrome Web Store.</> },
-  { t: 'Pick a tool', b: <>Click the LinkLens icon and choose a tool — or press its shortcut, like <Keys keys={['Alt', 'E']} size="sm" /> for the Text Picker. A small bar at the top of the page shows the active tool; switch tools there.</> },
+  { t: 'Pick a tool', b: <>Click the LinkLens icon and choose a tool - or press its shortcut, like <Keys keys={['Alt', 'E']} size="sm" /> for the Text Picker. A small bar at the top of the page shows the active tool; switch tools there.</> },
   { t: 'Hover', b: <>Move your pointer. The element underneath is outlined and labelled (<code>H2 HEADING</code>, <code>PARAGRAPH</code>, <code>CARD</code>…). Hovering empty card space selects the whole card. <Keys keys={['Alt', '↑']} size="sm" /> / <Keys keys={['Alt', '↓']} size="sm" /> move to the parent or child.</> },
-  { t: 'Click to copy — the page will not navigate', b: <>Click copies in your default format. Or use the floating toolbar: Copy Text, Copy Element, Copy Card, Copy Section, or the eye icon to preview first.</> },
+  { t: 'Click to copy - the page will not navigate', b: <>Click copies in your default format. Or use the floating toolbar: Copy Text, Copy Element, Copy Card, Copy Section, or the eye icon to preview first.</> },
   { t: 'Exit', b: <>Press <Keys keys={['Esc']} size="sm" />. The first Esc closes an open preview, the next one turns the tool off and the page behaves normally again.</> },
 ];
 
@@ -20,7 +20,7 @@ export default function HowItWorksPage() {
   useSeo(PAGES['/how-it-works']);
   return (
     <>
-      <PageHeader crumb="How It Works" eyebrow="How it works" title="From Install to Copied in Seconds." lead="No account, no configuration. Here is the whole workflow, step by step.">
+      <PageHeader eyebrow="How it works" title="How LinkLens Works: Install, Hover, Copy." lead="No account, no configuration. Here is how to inspect and copy anything on a website with the LinkLens Chrome extension, step by step.">
         <InstallButton size="btn-lg" />
       </PageHeader>
       <HowItWorks id="overview" />
@@ -29,7 +29,7 @@ export default function HowItWorksPage() {
           <div>
             <p className="eyebrow mb-4">Step 1 · the popup</p>
             <h2 className="text-[clamp(1.7rem,3vw,2.4rem)] font-extrabold leading-tight text-white">Everything starts from one click on the icon.</h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-slate-400">The popup lists every tool with its shortcut, lets you pick the copy format (Plain, Rich or Markdown) and shows your recent copies. Choose a tool and the popup closes — the page is now yours to hover.</p>
+            <p className="mt-4 text-[16px] leading-relaxed text-slate-400">The popup lists every tool with its shortcut, lets you pick the copy format (Plain, Rich or Markdown) and shows your recent copies. Choose a tool and the popup closes - the page is now yours to hover.</p>
           </div>
           <img src="/assets/images/extension-popup-showcase.webp" width="1600" height="1000" loading="lazy" decoding="async" className="w-full rounded-3xl ring-1 ring-white/10" alt="The LinkLens popup open from the Chrome toolbar, showing Text Picker, Text Utils, Screenshot and SEO Analyzer, more tools, and the Plain, Rich and Markdown copy format choice." />
         </div>

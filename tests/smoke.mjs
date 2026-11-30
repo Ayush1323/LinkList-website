@@ -134,12 +134,20 @@ try {
     await page.evaluate(() => [...document.querySelectorAll('#shortcuts [aria-pressed]')].find((b) => b.textContent.includes('SEO Analyzer')).click());
     const lit = await page.$eval('#shortcuts [aria-live="polite"]', (d) => d.textContent);
     check(lit.includes('SEO Analyzer'), '[interaction] shortcut selection updates keyboard');
-    // hash link navigation from nav
+    // nav links open their page, start at the top, and only that page's link is highlighted
+    await page.evaluate(() => scrollTo(0, 3000));
+    await Promise.all([page.waitForFunction(() => location.pathname === '/privacy'), page.click('header nav a[href="/privacy"]')]);
+    await new Promise((r) => setTimeout(r, 800));
+    const nav = await page.evaluate(() => ({ y: scrollY, active: [...document.querySelectorAll('header nav [aria-current="page"]')].map((a) => a.textContent) }));
+    check(nav.y < 5 && nav.active.join() === 'Privacy', `[interaction] nav link opens /privacy at the top with one active link (${JSON.stringify(nav)})`);
+    await page.goBack();
+    await page.waitForFunction(() => location.pathname === '/');
+    // in-page hash link still scrolls to its section
     await page.evaluate(() => scrollTo(0, 0));
-    await page.click('header nav a[href="/#privacy"]');
+    await page.click('a[href="/#how-it-works"]');
     await new Promise((r) => setTimeout(r, 2500));
-    const privTop = await page.$eval('#privacy', (s) => Math.round(s.getBoundingClientRect().top));
-    check(Math.abs(privTop) < 200, `[interaction] nav link scrolls to #privacy (top ${privTop})`);
+    const hiwTop = await page.$eval('#how-it-works', (s) => Math.round(s.getBoundingClientRect().top));
+    check(Math.abs(hiwTop) < 200, `[interaction] hero link scrolls to #how-it-works (top ${hiwTop})`);
     // install CTA without store URL goes to #install
     const installHref = await page.$eval('[data-install]', (a) => a.getAttribute('href'));
     check(installHref === '/#install' || installHref.startsWith('https://chromewebstore.google.com'), `[interaction] install CTA target (${installHref})`);
@@ -149,7 +157,7 @@ try {
     // both formats must really decode and play (a full-range WebM once failed with PIPELINE_ERROR_DECODE)
     for (const f of ['mp4', 'webm']) {
       const res = await page.evaluate(async (file) => {
-        const v = document.createElement('video'); v.muted = true; v.src = `/assets/videos/linklens-product-demo.${file}`; document.body.appendChild(v);
+        const v = document.createElement('video'); v.muted = true; v.src = `/assets/videos/linklens-product-demo-v4.${file}`; document.body.appendChild(v);
         try { await v.play(); await new Promise((r) => setTimeout(r, 1500)); } catch (e) { /* reported below */ }
         const out = { t: v.currentTime, err: v.error && v.error.message }; v.pause(); v.remove(); return out;
       }, f);
@@ -212,7 +220,7 @@ try {
     for (const p of ['/', '/features', '/privacy', '/faq']) {
       const html = await (await fetch(server.url + (p === '/' ? '/' : `${p}/`))).text();
       const t = html.match(/<title>(.*?)<\/title>/)?.[1] || '';
-      check(t.includes('LinkLens') && (p === '/' || !t.startsWith('LinkLens — Hover')), `[seo] static <title> for ${p}: ${t}`);
+      check(t.includes('LinkLens') && (p === '/' || !t.startsWith('LinkLens - Hover')), `[seo] static <title> for ${p}: ${t}`);
     }
     const sm = await (await fetch(`${server.url}/sitemap.xml`)).text();
     check((sm.match(/<loc>/g) || []).length === 8, '[seo] sitemap lists 8 pages');

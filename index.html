@@ -3,33 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LinkLens — Hover. Discover. Copy. | Chrome extension</title>
-    <meta name="description" content="LinkLens is a privacy-first Chrome extension. Hover any website element to discover its text, design, dimensions and SEO data, then copy exactly what you need — without opening DevTools." />
+    <title>LinkLens - Chrome Extension to Inspect &amp; Copy Any Website</title>
+    <meta name="description" content="Hover any element to copy its text, find its font and colours, measure spacing, check links and run an SEO audit. A free, private Chrome extension." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <meta name="author" content="Ayush Patel" />
     <meta name="theme-color" content="#080D1A" />
     <link rel="canonical" href="https://linklens.in/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/linklens-32.png" />
-    <link rel="apple-touch-icon" href="/assets/icons/linklens-128.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script>
+      // Pre-rendered pages: hide the intro until its entrance animation starts (see .js-intro in index.css).
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-intro');
+        setTimeout(function () { document.documentElement.classList.remove('js-intro'); }, 2500);
+      }
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LinkLens" />
-    <meta property="og:title" content="LinkLens — Hover. Discover. Copy." />
-    <meta property="og:description" content="Hover any website element, discover its content, design, dimensions and SEO data, and copy exactly what you need. Processed locally in your browser." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="LinkLens - Chrome Extension to Inspect &amp; Copy Any Website" />
+    <meta property="og:description" content="Hover any element to copy its text, find its font and colours, measure spacing, check links and run an SEO audit. A free, private Chrome extension." />
     <meta property="og:url" content="https://linklens.in/" />
-    <meta property="og:image" content="https://linklens.in/assets/images/og-image.webp" />
+    <meta property="og:image" content="https://linklens.in/assets/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LinkLens: hover any website element and copy its text, design, dimensions and SEO data." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="LinkLens — Hover. Discover. Copy." />
-    <meta name="twitter:description" content="A privacy-first Chrome extension to inspect and copy website content, design and SEO data." />
-    <meta name="twitter:image" content="https://linklens.in/assets/images/og-image.webp" />
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@graph":[
-        {"@type":"Organization","name":"LinkLens","url":"https://linklens.in/","logo":"https://linklens.in/assets/icons/linklens-128.png"},
-        {"@type":"SoftwareApplication","name":"LinkLens","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"A privacy-first Chrome extension to hover, inspect and copy website text, design details and SEO data.","url":"https://linklens.in/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
-      ]}
-    </script>
+    <meta name="twitter:title" content="LinkLens - Chrome Extension to Inspect &amp; Copy Any Website" />
+    <meta name="twitter:description" content="Hover any element to copy its text, find its font and colours, measure spacing, check links and run an SEO audit. A free, private Chrome extension." />
+    <meta name="twitter:image" content="https://linklens.in/assets/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="LinkLens: hover any website element and copy its text, design, dimensions and SEO data." />
+    <!--structured-data-->
   </head>
   <body>
     <div id="root"></div>
-    <noscript>LinkLens — Hover. Discover. Copy. A privacy-first Chrome extension. Please enable JavaScript to view this site.</noscript>
+    <noscript>LinkLens is a Chrome extension to inspect and copy any website: text, fonts, colours, spacing, links, screenshots and SEO data. Turn on JavaScript for the interactive demos.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -13,7 +13,8 @@ npm install
 npm run dev          # http://127.0.0.1:5173
 npm run build        # dist/ (+ per-route HTML, sitemap.xml, robots.txt)
 npm run preview      # serve dist/ at http://127.0.0.1:4173
-npm test             # end-to-end checks against dist/ in real Chrome
+npm test             # end-to-end + SEO checks against dist/ in real Chrome
+npm run test:seo     # SEO checks only (titles, descriptions, canonical, headings, JSON-LD, sitemap...)
 ```
 
 Copy `.env.example` to `.env` and fill in what you have:
@@ -45,7 +46,7 @@ src/
   data/         tools, shortcuts, FAQ, audiences, permissions, per-page SEO — the single source of product facts
   hooks/        useGsap (gsap.context + cleanup), useSeo
   lib/          text utilities, clipboard
-scripts/        postbuild (static SEO per route), render-images, render-video, lib
+scripts/        postbuild (pre-renders every route + SEO files), render-images, render-video, lib
 tests/          smoke.mjs (Puppeteer e2e)
 docs/           video-storyboard.md
 public/assets/  images/ (WebP), videos/ (MP4, WebM, VTT), icons/
@@ -68,7 +69,7 @@ All visuals are **rendered from the real HTML/CSS mockups**, not AI-generated, s
 
 ```powershell
 npm run assets:images            # → public/assets/images/*.webp (16 images, incl. og-image and video poster)
-npm run assets:video             # → public/assets/videos/linklens-product-demo.mp4 + .webm (30–45 min)
+npm run assets:video             # → public/assets/videos/linklens-product-demo-v2.mp4 + .webm (30–45 min)
 ```
 
 Both need Chrome (or `CHROME_PATH`) and ffmpeg on `PATH`. See `docs/video-storyboard.md` for the scene-by-scene storyboard and soundtrack notes.
@@ -94,12 +95,13 @@ The `/__render/*` routes exist only in dev (or with `VITE_ENABLE_RENDER=1`) and 
 
 ## Deployment (linklens.in)
 
-The build is fully static. Every route has its own `dist/<route>/index.html` with the right title, description,
-canonical and Open Graph tags, plus `404.html`.
+The build is fully static. Every route is pre-rendered to `dist/<route>.html` (e.g. `dist/features.html`) with its real
+content, title, description, canonical, Open Graph tags and JSON-LD, plus `404.html`, `sitemap.xml` and `robots.txt`.
+Titles and descriptions live in `src/data/seo.js`.
 
 - **Netlify / Cloudflare Pages:** build command `npm run build`, publish directory `dist`. `public/_redirects` sends unknown paths to `404.html`.
 - **Vercel:** framework "Vite", output `dist`. `vercel.json` enables clean URLs and long-term caching of `/assets/*`.
-- **Any static host / Nginx:** serve `dist/`, use `try_files $uri $uri/ /404.html;` and cache `/assets/` for a year.
+- **Any static host / Nginx:** serve `dist/`, use `try_files $uri $uri.html /404.html;` and cache `/assets/` for a year.
 
 Point the `linklens.in` DNS at the host, set `VITE_SITE_URL=https://linklens.in` and `VITE_CHROME_STORE_URL` in the host's
 environment, and rebuild whenever either changes.

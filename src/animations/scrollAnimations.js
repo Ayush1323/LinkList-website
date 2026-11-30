@@ -7,17 +7,13 @@ export function featureRow(root, { reduced, reverse }) {
   const visual = root.querySelector('[data-fv]');
   reveal(copy, { x: reverse ? 40 : -40, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 78%' } });
   reveal(copy.querySelectorAll('li'), { x: -12, autoAlpha: 0, stagger: 0.08, duration: 0.6, delay: 0.25, scrollTrigger: { trigger: root, start: 'top 78%' } });
-  reveal(visual, { y: 70, autoAlpha: 0, scale: 0.96, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 80%' } });
-  gsap.to(visual, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } });
+  reveal(visual, { y: 18, autoAlpha: 0, duration: 0.6, scrollTrigger: { trigger: root, start: 'top 80%' } });
 }
 
-/** Image/visual mask reveal: the clip opens as the block scrolls in. */
+/** Visual block: a short fade-up as it comes into view (no scroll-linked clipping). */
 export function maskReveal(el, { reduced }) {
-  if (reduced) return;
-  gsap.fromTo(el, { clipPath: 'inset(18% 12% 18% 12% round 32px)', scale: 0.94 }, {
-    clipPath: 'inset(0% 0% 0% 0% round 24px)', scale: 1, ease: 'none',
-    scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 30%', scrub: 0.6 },
-  });
+  if (reduced || !el) return;
+  reveal(el, { y: 18, autoAlpha: 0, duration: 0.6, scrollTrigger: { trigger: el, start: 'top 90%' } });
 }
 
 /** Pinned horizontal scroller on large screens; stacked cards elsewhere. Returns a cleanup. */

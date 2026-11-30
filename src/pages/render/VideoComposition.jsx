@@ -1,31 +1,30 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Copy, Search, FileCode2, MousePointer2 } from 'lucide-react';
+import { Copy, Search, FileCode2, MousePointer2, Check } from 'lucide-react';
 import BrowserFrame from '../../mockups/BrowserFrame';
 import { SCENES, SCENE_W, SCENE_H } from '../../mockups/scenes';
 import PrivacyArt from '../../sections/Privacy/PrivacyArt';
 import { Logo } from '../../components/Common';
 import { gsap, registerGsap } from '../../animations/animationConfig';
 import { playScene } from '../../animations/productAnimations';
+import { TOOL_SCENES, layout } from '../../data/videoScript';
+import timings from './narration-timings.json';
 
 /**
- * The 45-second product video as a single, seekable GSAP timeline at 1920×1080.
- * scripts/render-video.mjs calls window.__video.seek(t) for every frame and records it.
- * Storyboard: docs/video-storyboard.md
+ * The narrated product video as a single, seekable GSAP timeline at 1920×1080.
+ * Scene lengths come from the spoken narration (src/data/videoScript.js + narration-timings.json, written by
+ * scripts/audio.mjs), so the picture always waits for the voice. scripts/render-video.mjs calls
+ * window.__video.seek(t) for every frame and records it. Storyboard: docs/video-storyboard.md
  */
-export const DURATION = 45;
+const { segments: SEG, total: TOTAL } = layout(timings.durations);
+export const DURATION = TOTAL;
+const seg = (id) => SEG.find((x) => x.id === id);
+const TOOLS = SEG.filter((x) => x.tool);
+const STAGE_W = 1220; // browser width for tool scenes: leaves room for the title above and the progress strip below
 
-const DEMO = [
-  { scene: 'textPicker', at: 11.2, len: 3.2, caption: 'Hover a heading. Copy it.' },
-  { scene: 'card', at: 14.4, len: 2.8, caption: 'Extract a complete card.' },
-  { scene: 'inspect', at: 17.2, len: 3.0, caption: 'Inspect typography and colour.' },
-  { scene: 'dimensions', at: 20.2, len: 2.4, caption: 'See margin, padding and gaps.' },
-  { scene: 'seo', at: 22.6, len: 2.6, caption: 'Open the SEO Analyzer.' },
-];
-
-function VScene({ name, width = 1500 }) {
+function VScene({ name, width = STAGE_W, top = 190 }) {
   const { Comp, url, interactive } = SCENES[name];
   return (
-    <div data-vscene={name} data-interactive={interactive ? '1' : undefined} style={{ position: 'absolute', left: '50%', top: 170, width, marginLeft: -width / 2 }}>
+    <div data-vscene={name} data-interactive={interactive ? '1' : undefined} style={{ position: 'absolute', left: '50%', top, width, marginLeft: -width / 2 }}>
       <BrowserFrame w={SCENE_W} h={SCENE_H} url={url}>
         <div data-vroot data-scene={interactive ? undefined : name} style={{ width: SCENE_W, height: SCENE_H }}><Comp /></div>
       </BrowserFrame>
@@ -59,12 +58,55 @@ function ProblemScene() {
       </div>
       {/* notes */}
       <div data-w style={{ ...win, left: 240, top: 640, width: 520, height: 260, background: '#fefce8', color: '#713f12', padding: 26, fontSize: 22, fontFamily: 'var(--font-sans)' }}>
-        <b>notes.txt</b><div style={{ marginTop: 12, lineHeight: 1.6 }}>Realtime Sync — Keep every cl…<br />#4f46e5? #4F46E6?<br />margin 24? 20?</div>
+        <b>notes.txt</b><div style={{ marginTop: 12, lineHeight: 1.6 }}>Realtime Sync - Keep every cl…<br />#4f46e5? #4F46E6?<br />margin 24? 20?</div>
       </div>
       {[[Copy, 1250, 170], [Search, 170, 520], [FileCode2, 1640, 240]].map(([I, x, y], i) => (
         <div key={i} data-w style={{ ...win, left: x, top: y, width: 110, height: 110, display: 'grid', placeItems: 'center', color: '#a5b4fc' }}><I size={44} /></div>
       ))}
       <MousePointer2 data-pcursor size={46} fill="#fff" color="#0b1226" style={{ position: 'absolute', left: 0, top: 0 }} />
+    </div>
+  );
+}
+
+const kbd = { display: 'inline-grid', placeItems: 'center', minWidth: 44, height: 44, padding: '0 12px', borderRadius: 10, background: 'linear-gradient(#1e2745,#141b33)', border: '1px solid rgba(255,255,255,.18)', borderBottomWidth: 3, color: '#e2e8f0', fontSize: 21, fontWeight: 700, fontFamily: 'var(--font-sans)' };
+
+/** Tool title block above the demo: step, name, keyboard shortcut and a one-line summary. */
+function ToolHeading({ tool, index }) {
+  return (
+    <div data-head={tool.id} style={{ position: 'absolute', left: 0, right: 0, top: 30, textAlign: 'center', fontFamily: 'var(--font-sans)' }}>
+      <div data-hp style={{ visibility: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22 }}>
+        <span style={{ padding: '7px 16px', borderRadius: 999, background: 'rgba(99,102,241,.18)', border: '1px solid rgba(129,140,248,.45)', color: '#c7d2fe', fontSize: 22, fontWeight: 700, letterSpacing: '.06em' }}>{index + 1} / {TOOLS.length}</span>
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 64, letterSpacing: '-.04em', color: '#fff', lineHeight: 1.05 }}>{tool.name}</span>
+      </div>
+      <div data-hp style={{ visibility: 'hidden', marginTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, fontSize: 30, color: '#cbd5e1' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          {tool.keys.map((k, j) => <span key={k + j} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>{j > 0 && <span style={{ color: '#64748b', fontSize: 22 }}>+</span>}<kbd style={kbd}>{k}</kbd></span>)}
+        </span>
+        <span style={{ color: '#475569' }}>·</span>
+        <span>{tool.tagline}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Chapter strip under the demos: where you are in the tour. */
+function ProgressStrip() {
+  return (
+    <div data-strip style={{ position: 'absolute', left: 0, right: 0, top: 1006, visibility: 'hidden' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
+        {TOOLS.map((t, i) => (
+          <span key={t.id} data-chip={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 18px', borderRadius: 999, border: '1px solid rgba(255,255,255,.14)', background: 'rgba(255,255,255,.06)', color: '#94a3b8', fontSize: 20, fontWeight: 600, fontFamily: 'var(--font-sans)' }}>
+            <span style={{ position: 'relative', display: 'inline-grid', placeItems: 'center', width: 24, height: 24, borderRadius: 999, background: 'rgba(255,255,255,.1)' }}>
+              <span data-num style={{ fontSize: 14, fontWeight: 800 }}>{i + 1}</span>
+              <span data-tick style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', borderRadius: 999, background: 'rgba(16,185,129,.2)', visibility: 'hidden' }}><Check size={16} strokeWidth={3.2} color="#34d399" /></span>
+            </span>
+            {t.name}
+          </span>
+        ))}
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 66, height: 6, background: 'rgba(255,255,255,.06)' }}>
+        <div data-bar style={{ height: '100%', background: 'linear-gradient(90deg,#6366f1,#38bdf8)', transformOrigin: '0 50%', transform: 'scaleX(0)' }} />
+      </div>
     </div>
   );
 }
@@ -93,67 +135,91 @@ export default function VideoComposition() {
       // background drift for the whole film
       master.fromTo(q('[data-bg]'), { backgroundPosition: '0% 0%' }, { backgroundPosition: '100% 100%', duration: DURATION, ease: 'none' }, 0);
 
-      // 1 — Problem (0–6)
-      show('[data-s="problem"]', 0, 0.01);
-      master.from(qa('[data-s="problem"] [data-w]'), { y: 120, scale: 0.85, autoAlpha: 0, rotation: () => gsap.utils.random(-6, 6), duration: 0.9, stagger: 0.18, ease: 'back.out(1.4)' }, 0.1);
-      master.to(qa('[data-s="problem"] [data-w]'), { x: () => gsap.utils.random(-30, 30), y: () => gsap.utils.random(-24, 24), rotation: () => gsap.utils.random(-3, 3), duration: 1.2, ease: 'sine.inOut', stagger: 0.05, repeat: 2, yoyo: true }, 1.6);
+      // 1 - Problem: too many tools
+      const P = seg('problem');
+      show('[data-s="problem"]', P.start, 0.01);
+      master.from(qa('[data-s="problem"] [data-w]'), { y: 120, scale: 0.85, autoAlpha: 0, rotation: () => gsap.utils.random(-6, 6), duration: 1.1, stagger: 0.28, ease: 'back.out(1.3)' }, P.start + 0.1);
+      master.to(qa('[data-s="problem"] [data-w]'), { x: () => gsap.utils.random(-26, 26), y: () => gsap.utils.random(-20, 20), rotation: () => gsap.utils.random(-3, 3), duration: 1.6, ease: 'sine.inOut', stagger: 0.06, repeat: 3, yoyo: true }, P.start + 2);
       const pc = q('[data-pcursor]');
-      master.fromTo(pc, { x: 300, y: 300 }, { keyframes: [{ x: 1100, y: 520, duration: 0.6 }, { x: 420, y: 760, duration: 0.6 }, { x: 1500, y: 300, duration: 0.6 }, { x: 700, y: 400, duration: 0.6 }, { x: 1250, y: 820, duration: 0.6 }], ease: 'power2.inOut' }, 0.8);
-      master.to(q('[data-s="problem"]'), { filter: 'blur(10px) brightness(.45)', duration: 0.8 }, 3.2);
-      title('problem', 3.4, 5.4);
-      master.to(q('[data-s="problem"]'), { autoAlpha: 0, scale: 1.1, duration: 0.7, ease: 'power2.in' }, 5.4);
+      master.fromTo(pc, { x: 300, y: 300 }, { keyframes: [{ x: 1100, y: 520, duration: 0.9 }, { x: 420, y: 760, duration: 0.9 }, { x: 1500, y: 300, duration: 0.9 }, { x: 700, y: 400, duration: 0.9 }, { x: 1250, y: 820, duration: 0.9 }], ease: 'power2.inOut' }, P.start + 1.2);
+      master.to(q('[data-s="problem"]'), { filter: 'blur(10px) brightness(.4)', duration: 1 }, P.start + P.len * 0.55);
+      title('problem', P.start + P.len * 0.58, P.end - 0.7);
+      master.to(q('[data-s="problem"]'), { autoAlpha: 0, scale: 1.08, duration: 0.8, ease: 'power2.in' }, P.end - 0.8);
 
-      // 2 — Intro (6–11)
-      show('[data-s="intro"]', 6, 0.01);
-      master.fromTo(q('[data-logo]'), { scale: 0.4, autoAlpha: 0, rotation: -14 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 1.2, ease: 'expo.out' }, 6.1);
-      master.fromTo(q('[data-sweep]'), { xPercent: -160 }, { xPercent: 260, duration: 1.4, ease: 'power2.inOut' }, 6.7);
-      master.fromTo(q('[data-glow]'), { scale: 0.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6 }, 6.2);
-      title('meet', 7.2);
-      title('tag', 8.1);
-      master.to(q('[data-s="intro"]'), { autoAlpha: 0, y: -60, duration: 0.6, ease: 'power2.in' }, 10.4);
-      hide('[data-t="meet"]', 10.4); hide('[data-t="tag"]', 10.4);
+      // 2 - Meet LinkLens
+      const I = seg('intro');
+      show('[data-s="intro"]', I.start, 0.01);
+      master.fromTo(q('[data-logo]'), { scale: 0.4, autoAlpha: 0, rotation: -14 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 1.4, ease: 'expo.out' }, I.start + 0.1);
+      master.fromTo(q('[data-sweep]'), { xPercent: -160 }, { xPercent: 260, duration: 1.6, ease: 'power2.inOut' }, I.start + 0.8);
+      master.fromTo(q('[data-glow]'), { scale: 0.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 2 }, I.start + 0.2);
+      master.to(q('[data-logo]'), { y: -10, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, I.start + 1.6);
+      title('meet', I.start + 1.0);
+      // the three verbs land one by one, in time with "hover, discover, and copy"
+      show('[data-t="tag"]', I.start + 0.9, 0.01);
+      qa('[data-verb]').forEach((el, k) => master.fromTo(el, { autoAlpha: 0, y: 24, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'expo.out' }, I.voiceAt + I.voiceLen * 0.6 + k * 0.45));
+      master.to(q('[data-s="intro"]'), { autoAlpha: 0, y: -60, duration: 0.6, ease: 'power2.in' }, I.end - 0.6);
+      hide('[data-t="meet"]', I.end - 0.6); hide('[data-t="tag"]', I.end - 0.6);
 
-      // 3 — Product demo (11–25)
-      DEMO.forEach((d, i) => {
-        const host = q(`[data-vscene="${d.scene}"]`);
+      // 3 - The tools, one at a time: title + shortcut on top, the demo in the middle, progress strip below
+      const strip = q('[data-strip]');
+      master.fromTo(strip, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6 }, TOOLS[0].start + 0.2);
+      TOOLS.forEach((d, i) => {
+        const host = q(`[data-vscene="${d.id}"]`);
         const sroot = host.querySelector('[data-vroot]');
-        master.fromTo(host, { autoAlpha: 0, scale: 0.94, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.55, ease: 'expo.out' }, d.at);
-        master.fromTo(host, { scale: 1 }, { scale: 1.06, duration: d.len, ease: 'none' }, d.at + 0.55);
+        const head = q(`[data-head="${d.id}"]`);
+        const last = d.id === 'screenshot';
+        // the demo slides in from the right, drifts slowly closer, slides out to the left
+        master.fromTo(host, { autoAlpha: 0, x: 140, scale: 0.97 }, { autoAlpha: 1, x: 0, scale: 1, duration: 0.8, ease: 'expo.out' }, d.start);
+        if (!last) master.fromTo(host, { scale: 1 }, { scale: 1.035, duration: d.len - 0.8, ease: 'none', immediateRender: false }, d.start + 0.8);
         if (!host.dataset.interactive) {
-          const { tl } = playScene(sroot, { loop: false, gap: 0.25, hold: 0.15, startDelay: 0 });
-          if (tl) { tl.pause(0); tl.timeScale(Math.max(1, tl.duration() / (d.len - 0.2))); master.add(tl.paused(false), d.at + 0.25); }
+          const { tl } = playScene(sroot, { loop: false, gap: 0.7, hold: 0.6, startDelay: 0 });
+          if (tl) {
+            tl.pause(0);
+            // natural speed; only a demo longer than its scene is gently sped up to fit
+            tl.timeScale(Math.max(1, tl.duration() / (d.len - 1.4)));
+            master.add(tl.paused(false), d.start + 0.7);
+          }
         }
-        const cap = q(`[data-cap="${i}"]`);
-        master.fromTo(cap, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5 }, d.at + 0.1);
-        master.to(cap, { autoAlpha: 0, y: -16, duration: 0.35 }, d.at + d.len - 0.3);
-        if (i < DEMO.length - 1) master.to(host, { autoAlpha: 0, duration: 0.4 }, d.at + d.len - 0.2);
-        else master.to(host, { autoAlpha: 0, scale: 0.9, duration: 0.5 }, d.at + d.len);
+        master.fromTo(head.querySelectorAll('[data-hp]'), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'expo.out' }, d.start + 0.15);
+        master.to(head.querySelectorAll('[data-hp]'), { autoAlpha: 0, y: -14, duration: 0.35, ease: 'power2.in' }, d.end - 0.45);
+        if (!last) master.to(host, { autoAlpha: 0, x: -140, duration: 0.5, ease: 'power2.in' }, d.end - 0.5);
+        // progress strip: this chip lights up while its tool is on screen, then gets a tick
+        const chip = q(`[data-chip="${i}"]`);
+        master.fromTo(chip, { backgroundColor: 'rgba(255,255,255,0.06)', borderColor: 'rgba(255,255,255,0.14)', color: '#94a3b8', scale: 1 },
+          { backgroundColor: 'rgba(99,102,241,0.95)', borderColor: 'rgba(165,180,252,0.9)', color: '#ffffff', scale: 1.06, duration: 0.4, immediateRender: false }, d.start + 0.1);
+        master.to(chip, { backgroundColor: 'rgba(255,255,255,0.1)', borderColor: 'rgba(129,140,248,0.45)', color: '#e2e8f0', scale: 1, duration: 0.4 }, d.end - 0.2);
+        master.fromTo(chip.querySelector('[data-tick]'), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.3, immediateRender: false }, d.end - 0.2);
+        master.to(chip.querySelector('[data-num]'), { autoAlpha: 0, duration: 0.2 }, d.end - 0.2);
       });
+      master.fromTo(q('[data-bar]'), { scaleX: 0 }, { scaleX: 1, duration: seg('screenshot').end - TOOLS[0].start, ease: 'none' }, TOOLS[0].start);
+      master.to(strip, { autoAlpha: 0, y: 30, duration: 0.5, ease: 'power2.in' }, seg('screenshot').end - 0.4);
 
-      // 4 — Screenshot (25–33)
+      // 4 - "Everything you need": the screenshot steps back as the line lands
+      const E = seg('everything');
       const shot = q('[data-vscene="screenshot"]');
-      master.fromTo(shot, { autoAlpha: 0, y: 80, rotationX: 18, transformPerspective: 1600 }, { autoAlpha: 1, y: 0, rotationX: 0, duration: 1, ease: 'expo.out' }, 25.3);
-      const st = playScene(shot.querySelector('[data-vroot]'), { loop: false, gap: 0.45, hold: 0.3, startDelay: 0 }).tl;
-      if (st) { st.pause(0); st.timeScale(Math.max(1, st.duration() / 4.6)); master.add(st.paused(false), 25.8); }
-      master.to(shot, { scale: 0.72, y: 90, duration: 1.2, ease: 'power3.inOut' }, 30.4);
-      title('everything', 30.8, 32.6);
-      master.to(shot, { autoAlpha: 0, duration: 0.5 }, 32.6);
+      master.to(shot, { scale: 0.7, y: 40, duration: 1.2, ease: 'power3.inOut' }, E.start);
+      title('everything', E.start + 0.3, E.end - 0.5);
+      master.to(shot, { autoAlpha: 0, duration: 0.5 }, E.end - 0.5);
 
-      // 5 — Privacy (33–38)
-      show('[data-s="privacy"]', 33, 0.8);
-      master.fromTo(q('[data-s="privacy"] svg'), { scale: 0.85 }, { scale: 1, duration: 4.6, ease: 'power1.out' }, 33);
-      master.to(qa('[data-s="privacy"] [data-pa-orb]'), { rotation: '+=140', svgOrigin: '280 226', duration: 5, ease: 'none' }, 33);
-      title('privacy', 34);
-      master.to([q('[data-s="privacy"]'), q('[data-t="privacy"]')], { autoAlpha: 0, duration: 0.6 }, 37.6);
+      // 5 - Privacy
+      const V = seg('privacy');
+      show('[data-s="privacy"]', V.start, 0.8);
+      master.fromTo(q('[data-s="privacy"] svg'), { scale: 0.85 }, { scale: 1, duration: V.len, ease: 'power1.out' }, V.start);
+      master.to(qa('[data-s="privacy"] [data-pa-orb]'), { rotation: '+=200', svgOrigin: '280 226', duration: V.len, ease: 'none' }, V.start);
+      title('privacy', V.start + 0.8);
+      master.fromTo(qa('[data-nochip]'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.3 }, V.voiceAt + V.voiceLen * 0.7);
+      master.to([q('[data-s="privacy"]'), q('[data-t="privacy"]'), ...qa('[data-nochip]')], { autoAlpha: 0, duration: 0.6 }, V.end - 0.6);
 
-      // 6 — CTA (38–45)
-      show('[data-s="cta"]', 38.2, 0.01);
-      master.fromTo(q('[data-cta-logo]'), { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: 'expo.out' }, 38.3);
-      master.fromTo(q('[data-sweep2]'), { xPercent: -160 }, { xPercent: 260, duration: 1.4, ease: 'power2.inOut' }, 38.9);
-      title('final', 39.1);
-      title('add', 40.1);
-      master.fromTo(q('[data-cta-pill]'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 40.6);
-      master.to(q('[data-url]'), { autoAlpha: 1, duration: 0.8 }, 41.2);
+      // 6 - Call to action (stays to the end)
+      const C = seg('cta');
+      show('[data-s="cta"]', C.start + 0.1, 0.01);
+      master.fromTo(q('[data-cta-logo]'), { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'expo.out' }, C.start + 0.2);
+      master.fromTo(q('[data-sweep2]'), { xPercent: -160 }, { xPercent: 260, duration: 1.6, ease: 'power2.inOut' }, C.start + 0.9);
+      title('final', C.start + 1.0);
+      title('add', C.start + 2.0);
+      master.fromTo(q('[data-cta-pill]'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, C.start + 2.6);
+      master.to(q('[data-cta-pill] span'), { scale: 1.04, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: 3 }, C.start + 3.6);
+      master.to(q('[data-url]'), { autoAlpha: 1, duration: 0.8 }, C.start + 3.2);
       master.to({}, { duration: 0.01 }, DURATION - 0.01);
 
       window.__video = {
@@ -187,18 +253,24 @@ export default function VideoComposition() {
         </div>
       </div>
       <Title id="meet" style={{ top: 520 }} size={110}>Meet <span className="grad-text">LinkLens.</span></Title>
-      <Title id="tag" style={{ top: 680, fontSize: 48, color: '#cbd5e1', letterSpacing: '-.02em' }}>Hover. Discover. Copy.</Title>
+      <Title id="tag" style={{ top: 680, fontSize: 52, color: '#cbd5e1', letterSpacing: '-.02em' }}>
+        {['Hover.', 'Discover.', 'Copy.'].map((w, k) => <span key={w} data-verb style={{ display: 'inline-block', margin: '0 12px', color: k === 2 ? '#a5b4fc' : undefined }}>{w}</span>)}
+      </Title>
 
-      {DEMO.map((d) => <VScene key={d.scene} name={d.scene} />)}
-      {DEMO.map((d, i) => (
-        <div key={i} data-cap={i} style={{ position: 'absolute', left: 0, right: 0, top: 64, textAlign: 'center', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 56, letterSpacing: '-.04em', color: '#fff', visibility: 'hidden' }}>{d.caption}</div>
-      ))}
-
-      <VScene name="screenshot" width={1320} />
+      {TOOLS.map((d) => <VScene key={d.id} name={d.id} />)}
+      {TOOLS.map((d, i) => <ToolHeading key={d.id} tool={d} index={i} />)}
+      <ProgressStrip />
       <Title id="everything" style={{ top: 50 }} size={78}>Everything you need.<br /><span className="grad-text">Right where you work.</span></Title>
 
       <div data-s="privacy" style={{ position: 'absolute', left: 560, top: 60, width: 800 }}><PrivacyArt className="block w-full" /></div>
-      <Title id="privacy" style={{ top: 860 }} size={76}>Private by design. <span className="grad-text">Processed locally.</span></Title>
+      <Title id="privacy" style={{ top: 820 }} size={76}>Private by design. <span className="grad-text">Processed locally.</span></Title>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 940, display: 'flex', justifyContent: 'center', gap: 18 }}>
+        {['No servers', 'No tracking', 'No AI APIs'].map((t) => (
+          <span key={t} data-nochip style={{ visibility: 'hidden', display: 'inline-flex', alignItems: 'center', gap: 10, padding: '12px 22px', borderRadius: 999, border: '1px solid rgba(52,211,153,.4)', background: 'rgba(16,185,129,.12)', color: '#a7f3d0', fontSize: 26, fontWeight: 600 }}>
+            <Check size={24} strokeWidth={3} />{t}
+          </span>
+        ))}
+      </div>
 
       <div data-s="cta" style={{ position: 'absolute', inset: 0 }}>
         <div style={{ position: 'absolute', left: 660, top: 140, width: 600, height: 400, borderRadius: 999, background: 'radial-gradient(closest-side, rgba(99,102,241,.5), transparent)', transform: 'scale(1.6)' }} />
@@ -209,7 +281,7 @@ export default function VideoComposition() {
         <div data-cta-pill style={{ position: 'absolute', left: '50%', top: 760, transform: 'translateX(-50%)', visibility: 'hidden' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, padding: '22px 40px', borderRadius: 22, background: 'linear-gradient(135deg,#6366f1,#4f46e5 60%,#3b82f6)', color: '#fff', fontWeight: 700, fontSize: 32, boxShadow: '0 30px 70px -20px rgba(99,102,241,.9)' }}>Add LinkLens to Chrome</span>
         </div>
-        <div data-url style={{ position: 'absolute', left: 0, right: 0, top: 900, textAlign: 'center', fontSize: 26, color: '#94a3b8', visibility: 'hidden' }}>linklens.in</div>
+        <div data-url style={{ position: 'absolute', left: 0, right: 0, top: 900, textAlign: 'center', fontSize: 28, color: '#94a3b8', visibility: 'hidden' }}>Free on the Chrome Web Store <span style={{ color: '#475569', margin: '0 10px' }}>·</span> linklens.in</div>
       </div>
       <Title id="final" style={{ top: 400 }} size={110}>Hover. Discover. <span className="grad-text">Copy.</span></Title>
       <Title id="add" style={{ top: 560, fontSize: 40, color: '#cbd5e1', letterSpacing: '-.02em' }}>The Chrome extension that makes every website more useful.</Title>

@@ -14,7 +14,7 @@ export default function ShortcutsPage() {
   useSeo(PAGES['/shortcuts']);
   return (
     <>
-      <PageHeader crumb="Shortcuts" eyebrow="Keyboard shortcuts" title="Every Shortcut, In One Place." lead="Start any tool from the keyboard, jump between tools, and edit screenshots without reaching for the mouse." />
+      <PageHeader eyebrow="Keyboard shortcuts" title="Every LinkLens Keyboard Shortcut, In One Place." lead="Start any tool from the keyboard, jump between tools, and edit screenshots without reaching for the mouse." />
       <ShortcutsSection id="keyboard" compact />
       <section className="section section-navy" aria-labelledby="ref-title">
         <div className="container-x grid gap-12 lg:grid-cols-2">
@@ -60,7 +60,7 @@ export default function ShortcutsPage() {
             <li>Open <code className="rounded bg-slate-100 px-1.5">chrome://extensions/shortcuts</code> in Chrome (type it in the address bar).</li>
             <li>Find LinkLens and click the pencil next to the tool you want.</li>
             <li>Press the key combination you prefer. Letters were chosen to avoid browser keys such as Alt+D (address bar) and Alt+F (menu).</li>
-            <li>On Windows, Alt+E can collide with Chrome&apos;s own menu accelerator — rebind it there if it does not fire.</li>
+            <li>On Windows, Alt+E can collide with Chrome&apos;s own menu accelerator - rebind it there if it does not fire.</li>
           </ol>
         </div>
       </section>

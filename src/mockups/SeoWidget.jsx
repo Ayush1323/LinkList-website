@@ -71,7 +71,7 @@ const CONTENT = {
   Social: () => (<div className="px-3.5 py-1.5">
     <div className="overflow-hidden rounded-xl border border-slate-200">
       <div className="h-20 bg-gradient-to-br from-indigo-200 via-sky-200 to-violet-200" />
-      <div className="p-2.5"><div className="text-[10px] uppercase text-slate-400">aster.example</div><div className="text-[12.5px] font-bold text-slate-800">Aster — calm infrastructure</div><div className="text-[11px] text-slate-500">Deploy, scale and observe every service…</div></div>
+      <div className="p-2.5"><div className="text-[10px] uppercase text-slate-400">aster.example</div><div className="text-[12.5px] font-bold text-slate-800">Aster - calm infrastructure</div><div className="text-[11px] text-slate-500">Deploy, scale and observe every service…</div></div>
     </div>
     <div className="mt-1.5 text-[11px] text-slate-500">og:image 1200 × 630 · 7 Open Graph tags · 4 Twitter tags</div>
   </div>),

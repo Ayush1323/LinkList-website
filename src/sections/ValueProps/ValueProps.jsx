@@ -44,7 +44,7 @@ function CopyArt() {
 
 const ITEMS = [
   { icon: MousePointer2, title: 'Hover Anything', text: 'Discover website elements instantly. LinkLens outlines and names what is under your pointer.', Art: HoverArt },
-  { icon: Layers, title: 'Understand Everything', text: 'Explore content, design, dimensions and SEO information — straight from the live page.', Art: UnderstandArt },
+  { icon: Layers, title: 'Understand Everything', text: 'Explore content, design, dimensions and SEO information - straight from the live page.', Art: UnderstandArt },
   { icon: Copy, title: 'Copy What Matters', text: 'Extract text, links, cards, sections and screenshots as plain text, rich text or Markdown.', Art: CopyArt },
 ];
 

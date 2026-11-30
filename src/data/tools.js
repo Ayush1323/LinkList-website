@@ -13,7 +13,7 @@ export const TOOLS = [
     audience: ['Everyone'],
     headline: 'Copy exactly the text you point at.',
     description:
-      'Hover any heading, paragraph or label and LinkLens outlines it and names it. One click copies it — without navigating away, even when the whole card is a link.',
+      'Hover any heading, paragraph or label and LinkLens outlines it and names it. One click copies it - without navigating away, even when the whole card is a link.',
     benefits: [
       'Exact text-node detection, never "just the parent link"',
       'Floating toolbar: Copy Text, Copy Element, Copy Card, Copy Section, Preview',
@@ -30,7 +30,7 @@ export const TOOLS = [
     icon: 'LayoutPanelTop',
     headline: 'A whole card, in reading order.',
     description:
-      'LinkLens finds the card from the structure of the page — repeated siblings, boxes, semantic tags, text density — and extracts the heading, description, tags, buttons, stats and lists.',
+      'LinkLens finds the card from the structure of the page - repeated siblings, boxes, semantic tags, text density - and extracts the heading, description, tags, buttons, stats and lists.',
     benefits: [
       'No site-specific selectors: it reads the DOM structure',
       'Heading, description, tags, buttons, statistics and lists',
@@ -48,7 +48,7 @@ export const TOOLS = [
     icon: 'Rows3',
     headline: 'Whole sections, with the heading hierarchy kept.',
     description:
-      'Highlight a section of a page and copy it with its heading levels, paragraphs, lists and calls to action — de-duplicated, ready to paste into a doc or a brief.',
+      'Highlight a section of a page and copy it with its heading levels, paragraphs, lists and calls to action - de-duplicated, ready to paste into a doc or a brief.',
     benefits: [
       'Keeps the heading hierarchy (plain or Markdown headings)',
       'Paragraphs, lists and CTAs in order',
@@ -65,7 +65,7 @@ export const TOOLS = [
     icon: 'Link2',
     headline: 'Know exactly where a link goes.',
     description:
-      'Hover a link in the Text Picker to see its resolved URL and every attribute that matters — and, if you like, a small live preview of the destination.',
+      'Hover a link in the Text Picker to see its resolved URL and every attribute that matters - and, if you like, a small live preview of the destination.',
     benefits: [
       'Resolved href, target, every rel value, title, download and aria-label',
       'Copy the URL, the rel values or the link HTML',
@@ -86,7 +86,7 @@ export const TOOLS = [
     benefits: [
       'Font family and fallback stack, size in px and rem, weight, style',
       'Text colour and the background behind it, with WCAG contrast',
-      'Copy any colour as HEX, RGB or HSL — or a ready-to-paste CSS block',
+      'Copy any colour as HEX, RGB or HSL - or a ready-to-paste CSS block',
       'Image rendered size, intrinsic size, aspect ratio, file size and source',
     ],
   },
@@ -97,7 +97,7 @@ export const TOOLS = [
     short: 'Box model, gaps and distances.',
     keys: ['Alt', 'M'],
     icon: 'Ruler',
-    headline: 'The box model, drawn like DevTools — without DevTools.',
+    headline: 'The box model, drawn like DevTools - without DevTools.',
     description:
       'Hover any element to see margin, border, padding and content with their numbers, plus flex and grid gaps. Click to pin one, hover another, and read the distance between them.',
     benefits: [
@@ -134,7 +134,7 @@ export const TOOLS = [
     icon: 'CaseSensitive',
     headline: 'Clean up text without leaving the page.',
     description:
-      'A small floating panel you can drag anywhere. Change case, remove extra spaces, replace spaces with dashes or underscores, and find & replace — with regex if you want it.',
+      'A small floating panel you can drag anywhere. Change case, remove extra spaces, replace spaces with dashes or underscores, and find & replace - with regex if you want it.',
     benefits: [
       'Upper, lower, capitalize sentences or each word',
       'Remove extra spaces, replace spaces with "-" or "_"',
@@ -146,15 +146,15 @@ export const TOOLS = [
     id: 'seo',
     scene: 'seo',
     name: 'SEO Analyzer',
-    short: 'A 0–100 score and eight tabs.',
+    short: 'A 0-100 score and eight tabs.',
     keys: ['Alt', 'O'],
     icon: 'ScanSearch',
     headline: 'A full SEO read of any page.',
     description:
-      'A draggable panel scores the page and tells you what to fix first. Overview, headings, status, links, images, schema, social previews and resources — all read locally from the page.',
+      'A draggable panel scores the page and tells you what to fix first. Overview, headings, status, links, images, schema, social previews and resources - all read locally from the page.',
     benefits: [
       'Title and description gauges, canonical, robots, hreflang, Core Web Vitals',
-      'Full H1–H6 outline with problems flagged, copy as Markdown',
+      'Full H1-H6 outline with problems flagged, copy as Markdown',
       'Links, images, JSON-LD / microdata / RDFa and social previews',
       'robots.txt and sitemap checks; click any row to find it on the page',
     ],
@@ -168,7 +168,7 @@ export const TOOLS = [
     icon: 'TextCursorInput',
     headline: 'Select. Copy. Done.',
     description:
-      'Select any text on a page and a small Copy button appears right next to it — handy on sites that disable the context menu or make copying awkward.',
+      'Select any text on a page and a small Copy button appears right next to it - handy on sites that disable the context menu or make copying awkward.',
     benefits: [
       'A small Copy button next to any text selection',
       'Uses your chosen format: plain, rich or Markdown',

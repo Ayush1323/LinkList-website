@@ -76,7 +76,7 @@ const SHOTS = {
       <div style={{ position: 'absolute', left: 70, top: 80, width: 520 }}>
         <Logo size={56} />
         <p style={{ marginTop: 40, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 66, lineHeight: 1, letterSpacing: '-.05em', color: '#fff' }}>Hover. Discover. <span className="grad-text">Copy.</span></p>
-        <p style={{ marginTop: 26, fontSize: 22, lineHeight: 1.45, color: '#94a3b8' }}>Inspect and copy any website element — text, design, dimensions and SEO. Processed locally.</p>
+        <p style={{ marginTop: 26, fontSize: 22, lineHeight: 1.45, color: '#94a3b8' }}>Inspect and copy any website element - text, design, dimensions and SEO. Processed locally.</p>
       </div>
       <div style={{ position: 'absolute', left: 640, top: 110, width: 700 }}><SceneView name="textPicker" still={2} /></div>
     </div>

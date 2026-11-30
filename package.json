@@ -6,11 +6,15 @@
   "description": "Marketing website for the LinkLens Chrome extension (linklens.in)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "assets:images": "node scripts/render-images.mjs",
     "assets:video": "node scripts/render-video.mjs",
-    "test": "node tests/smoke.mjs"
+    "assets:voice": "node scripts/add-voiceover.mjs",
+    "test": "node tests/smoke.mjs && node tests/seo.mjs",
+    "test:seo": "node tests/seo.mjs",
+    "test:perf": "node tests/perf.mjs",
+    "test:profile": "node tests/profile.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.1.0",

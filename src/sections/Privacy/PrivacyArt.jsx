@@ -32,7 +32,7 @@ export default function PrivacyArt({ className = '' }) {
           <rect x="452" y="216" width="22" height="20" rx="6" fill={['#6366F1', '#38BDF8', '#A78BFA'][i % 3]} opacity=".9" />
         </g>
       ))}
-      {/* outside: cloud, analytics, AI — crossed out */}
+      {/* outside: cloud, analytics, AI - crossed out */}
       {[[60, 52, 'Servers'], [478, 60, 'Analytics'], [70, 398, 'AI APIs'], [488, 392, 'Tracking']].map(([x, y, label]) => (
         <g key={label} transform={`translate(${x} ${y})`} opacity=".85">
           <rect x="-44" y="-17" width="88" height="34" rx="17" fill="#0b1226" stroke="rgba(248,113,113,.45)" />

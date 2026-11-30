@@ -6,7 +6,7 @@ import { FeatureRow } from '../sections/Features/FeatureShowcase';
 import FinalCTA from '../sections/FinalCTA/FinalCTA';
 
 const SCENARIOS = [
-  { who: 'Designer', id: 'inspect', title: 'Match a typeface and colour from a reference site', text: 'Turn on Inspect Images & Text, hover the heading you like and copy its font stack, size, weight and colour as HEX — or the whole CSS block.' },
+  { who: 'Designer', id: 'inspect', title: 'Match a typeface and colour from a reference site', text: 'Turn on Inspect Images & Text, hover the heading you like and copy its font stack, size, weight and colour as HEX - or the whole CSS block.' },
   { who: 'SEO specialist', id: 'seo', title: 'Audit a competitor page in a minute', text: 'Open the SEO Analyzer for a score and a fix-first list, check the heading outline, canonical, structured data and social previews, then copy the links as CSV.' },
   { who: 'QA engineer', id: 'screenshot', title: 'File a clear bug report', text: 'Check spacing with Dimensions, then capture the area, add numbered steps and an arrow, blur customer data and paste the image straight into the ticket.' },
 ];
@@ -15,7 +15,7 @@ export default function UseCasesPage() {
   useSeo(PAGES['/use-cases']);
   return (
     <>
-      <PageHeader crumb="Use Cases" eyebrow="Use cases" title="One Extension, Many Jobs." lead="LinkLens fits into the work of anyone who reads, studies or builds websites." />
+      <PageHeader eyebrow="Use cases" title="One Extension for Designers, Developers & SEO." lead="LinkLens fits into the work of anyone who reads, studies or builds websites - from grabbing a font and colour to auditing a page for SEO." />
       <UseCases id="audiences" detailed />
       <section className="section section-navy" aria-labelledby="scenarios-title">
         <div className="container-x">

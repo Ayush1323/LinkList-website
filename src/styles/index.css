@@ -19,15 +19,22 @@
 }
 
 @layer base {
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-padding-top: 84px; }
+/* Pre-rendered pages: keep the intro hidden until its entrance animation takes over (no flash of content that
+   then blinks out). index.html only sets .js-intro when motion is allowed, and drops it after 2.5s as a fallback. */
+.js-intro [data-h-eyebrow], .js-intro #hero-title, .js-intro [data-h-fade], .js-intro [data-h-visual], .js-intro [data-chip],
+.js-intro [data-ph], .js-intro [data-ph-title] .word > span { opacity: 0; }
 main { overflow-x: clip; }
 /* shortcut preview image swap */
 .sc-fade { animation: sc-fade .45s cubic-bezier(.2,.8,.2,1); }
 @keyframes sc-fade { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
 /* set while GSAP builds or reverts animations (see hooks/useGsap.js) */
 .gsap-setup *, .gsap-setup *::before, .gsap-setup *::after { transition: none !important; }
-body { background: var(--color-ink); color: #f8fafc; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { background: var(--color-ink); color: #f8fafc; font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+/* readable secondary text on the dark background: the default slate-400/500 greys were too faint there.
+   Light surfaces (light sections, the mock web pages, LinkLens panels) keep Tailwind's original values. */
+body { --color-slate-400: #b4bfd0; --color-slate-500: #94a3b8; }
+.section-light, .ws, .card-light, .ll-panel, .ll-toolbar, .bg-white { --color-slate-400: oklch(70.4% 0.04 256.788); --color-slate-500: oklch(55.4% 0.046 257.417); }
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; }
 ::selection { background: rgba(99,102,241,.45); color: #fff; }
 :focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; border-radius: 6px; }
@@ -45,16 +52,19 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a5b4fc; }
 .section-light .eyebrow { color: #4f46e5; }
 .eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #6366f1, #38bdf8); }
-.h-display { font-size: clamp(2.5rem, 6.4vw, 5.2rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.045em; }
-.h-section { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 800; letter-spacing: -0.04em; }
-.lead { font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.65; color: #94a3b8; }
+.h-display { font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.06; font-weight: 800; letter-spacing: -0.04em; }
+.h-section { font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; }
+.lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.7; color: #c0cadb; }
 .section-light .lead { color: #475569; }
 .grad-text { background: linear-gradient(100deg, #818cf8 0%, #38bdf8 55%, #a78bfa 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.glass { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+/* no backdrop-filter: blurring what is behind every card on every scroll frame is expensive and barely visible on these dark backgrounds */
+.glass { background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.09); }
 .card-dark { background: linear-gradient(180deg, #12192e, #0e1527); border: 1px solid rgba(148,163,184,.14); border-radius: 24px; }
 .card-light { background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 18px 40px -24px rgba(15,23,42,.18); }
 .bg-grid { background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
-.orb { position: absolute; border-radius: 999px; filter: blur(90px); pointer-events: none; will-change: transform; }
+/* soft glows: a radial mask instead of filter: blur(90px) - same look, far cheaper to paint and move */
+.orb, .glow { pointer-events: none; -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); }
+.orb { position: absolute; border-radius: 999px; }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; white-space: nowrap; }
@@ -110,16 +120,17 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; }
 .ll-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; font: 600 11px var(--font-sans); background: #eef2ff; color: #4338ca; }
 .ll-sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(15,23,42,.15); vertical-align: -3px; margin-right: 6px; }
 
-.float-chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 12px; font: 600 12px var(--font-sans); color: #e2e8f0; background: rgba(16,24,43,.82); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -14px rgba(0,0,0,.7); will-change: transform; }
+.float-chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 12px; font: 600 12px var(--font-sans); color: #e2e8f0; background: rgba(16,24,43,.94); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 18px 40px -14px rgba(0,0,0,.7); }
 
 /* ---------- misc ---------- */
 .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
 .faq-panel[data-open="true"] { grid-template-rows: 1fr; }
 .faq-panel > div { overflow: hidden; }
 .scrollbar-none::-webkit-scrollbar { display: none; } .scrollbar-none { scrollbar-width: none; }
-.char { display: inline-block; will-change: transform; }
+.char { display: inline-block; }
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.word > span { display: inline-block; will-change: transform; }
+/* no will-change here: it would create one GPU layer per word (~150); GSAP promotes words only while they animate */
+.word > span { display: inline-block; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 /* scene elements start hidden; the timeline (or the still/reduced-motion path) reveals them */

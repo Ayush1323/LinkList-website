@@ -6,3 +6,6 @@ dist
 *.log
 .render-build
 tests/screenshots
+dist-ssr
+.render-tmp-voice
+voice-samples

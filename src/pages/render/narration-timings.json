@@ -1,0 +1,17 @@
+{
+  "voice": "Microsoft David",
+  "rate": 0.96,
+  "durations": {
+    "problem": 8.036,
+    "intro": 5.981,
+    "textPicker": 6.178,
+    "card": 6.353,
+    "inspect": 7.135,
+    "dimensions": 4.513,
+    "seo": 4.977,
+    "screenshot": 8.001,
+    "everything": 2.275,
+    "privacy": 8.065,
+    "cta": 6.539
+  }
+}

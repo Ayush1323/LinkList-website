@@ -32,8 +32,8 @@ const ART = {
     <div className="h-full p-5 font-mono text-[11.5px] leading-[1.7] text-slate-600">
       <div className="font-bold text-slate-900">## Built for teams that ship daily</div>
       <div>Aster gives every engineer the same calm view…</div>
-      <div>- **Realtime sync** – conflict-free updates</div>
-      <div>- **Calm alerts** – one alert per incident</div>
+      <div>- **Realtime sync** - conflict-free updates</div>
+      <div>- **Calm alerts** - one alert per incident</div>
     </div>
   ),
   qa: () => (
@@ -47,7 +47,7 @@ const ART = {
   ),
   researchers: () => (
     <div className="grid h-full content-center gap-1.5 p-5">
-      {[['Card', 'Realtime Sync — Keep every…'], ['Section', '## Built for teams…'], ['Text', 'Edge regions are now…']].map(([t, v], i) => (
+      {[['Card', 'Realtime Sync - Keep every…'], ['Section', '## Built for teams…'], ['Text', 'Edge regions are now…']].map(([t, v], i) => (
         <div key={t} className="flex items-center gap-2 rounded-lg bg-white px-2.5 py-1.5 text-[11px] ring-1 ring-slate-200" style={{ marginLeft: i * 8 }}><span className="ll-chip" style={{ padding: '2px 7px' }}>{t}</span><span className="truncate text-slate-600">{v}</span></div>
       ))}
     </div>

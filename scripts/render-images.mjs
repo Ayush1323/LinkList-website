@@ -51,6 +51,8 @@ try {
     const webp = join(OUT, `${file}.webp`);
     await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6', webp]);
     console.log(`✓ ${webp}  ${Math.round(statSync(webp).size / 1024)} KB`);
+    // social previews: LinkedIn and some chat apps ignore WebP, so the share image also ships as JPEG
+    if (name === 'og-image') await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-q:v', '3', join(OUT, `${file}.jpg`)]);
   }
 } finally {
   await browser.close();

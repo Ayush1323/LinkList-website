@@ -3,14 +3,14 @@ import { Chrome, ArrowRight } from 'lucide-react';
 import { STORE_URL, HAS_STORE_URL } from '../../config';
 
 /**
- * Every "Add to Chrome" button. Until VITE_CHROME_STORE_URL is configured it links to /#install,
- * which explains that the listing is coming — nothing invented.
+ * Every "Add to Chrome" button: opens the Chrome Web Store listing (STORE_URL) in a new tab.
+ * Without a store URL it falls back to /#install.
  */
-export function InstallButton({ children = 'Add to Chrome — It’s Free', size = '', className = '', icon = true }) {
+export function InstallButton({ children = 'Add to Chrome - It’s Free', size = '', className = '', icon = true }) {
   const cls = `btn btn-primary ${size} ${className}`;
   const content = (<>{icon && <Chrome size={18} aria-hidden="true" />}<span>{children}</span></>);
   if (HAS_STORE_URL) {
-    return <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className={cls} data-install>{content}</a>;
+    return <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className={cls} data-install>{content}<span className="sr-only"> (Chrome Web Store, opens in a new tab)</span></a>;
   }
   return <Link to="/#install" className={cls} data-install>{content}</Link>;
 }
