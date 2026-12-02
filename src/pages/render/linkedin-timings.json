@@ -1,0 +1,23 @@
+{
+  "voice": "Microsoft David",
+  "rate": 1,
+  "durations": {
+    "hook": 2.165,
+    "struggle": 7.109,
+    "wasted": 2.635,
+    "others": 11.07,
+    "intro": 2.651,
+    "hover": 2.731,
+    "discover": 3.984,
+    "copy": 3.853,
+    "section": 5.804,
+    "link": 4.606,
+    "selected": 6.345,
+    "textUtils": 5.734,
+    "spacing": 3.469,
+    "seo": 4.226,
+    "screenshot": 5.586,
+    "privacy": 4.85,
+    "cta": 2.778
+  }
+}

@@ -6,6 +6,8 @@ import SeoWidget from '../../mockups/SeoWidget';
 import PrivacyArt from '../../sections/Privacy/PrivacyArt';
 import { Logo } from '../../components/Common';
 import VideoComposition from './VideoComposition';
+import LinkedInComposition from './LinkedInComposition';
+import LinkedInShortComposition from './LinkedInShortComposition';
 
 /**
  * Dev-only compositions that scripts/render-images.mjs screenshots into public/assets/images/*.webp
@@ -98,8 +100,10 @@ export default function RenderPage() {
   const { pathname } = useLocation();
   const name = pathname.replace(/^\/__render\/?/, '');
   if (name === 'video') return <VideoComposition />;
+  if (name === 'linkedin') return <LinkedInComposition />;
+  if (name === 'linkedin-short') return <LinkedInShortComposition />;
   const Shot = SHOTS[name];
-  if (!Shot) return <pre style={{ padding: 20 }}>{Object.keys(SHOTS).concat('video').join('\n')}</pre>;
+  if (!Shot) return <pre style={{ padding: 20 }}>{Object.keys(SHOTS).concat('video', 'linkedin', 'linkedin-short').join('\n')}</pre>;
   return <div style={{ background: '#080d1a' }}><Shot /></div>;
 }
 

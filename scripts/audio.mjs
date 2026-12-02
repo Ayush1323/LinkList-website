@@ -45,15 +45,15 @@ export async function assertSound(file, label) {
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /* ------------------------------------------------------------ timings */
-export const readTimings = () => (existsSync(TIMINGS_FILE) ? JSON.parse(readFileSync(TIMINGS_FILE, 'utf8')) : null);
-export function writeTimings(durations) {
-  writeFileSync(TIMINGS_FILE, `${JSON.stringify({ voice: VOICE, rate: RATE, durations }, null, 2)}\n`);
+export const readTimings = (file = TIMINGS_FILE) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null);
+export function writeTimings(durations, file = TIMINGS_FILE, rate = RATE) {
+  writeFileSync(file, `${JSON.stringify({ voice: VOICE, rate, durations }, null, 2)}\n`);
 }
 
 /* ------------------------------------------------------------ voice */
-async function speak(text, out) {
+async function speak(text, out, rate = RATE) {
   const ssml = `${out}.ssml`;
-  writeFileSync(ssml, `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US"><voice name="${VOICE}"><prosody rate="${RATE}">${xml(text)}</prosody></voice></speak>`);
+  writeFileSync(ssml, `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US"><voice name="${VOICE}"><prosody rate="${rate}">${xml(text)}</prosody></voice></speak>`);
   const raw = `${out}.raw.wav`;
   await run('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', resolve('scripts/tts.ps1'), '-SsmlFile', ssml, '-Out', raw]);
   // trim the silence the voice adds at both ends, then a warm, clear broadcast tone
@@ -65,11 +65,11 @@ async function speak(text, out) {
 }
 
 /** Speaks every scene's line. Returns { files: {id: wav}, durations: {id: seconds} }. */
-export async function speakAll(tmp) {
+export async function speakAll(tmp, script = VIDEO_SCRIPT, rate = RATE) {
   const files = {}; const durations = {};
-  for (const s of VIDEO_SCRIPT) {
+  for (const s of script) {
     files[s.id] = join(tmp, `vo-${s.id}.wav`);
-    durations[s.id] = +(await speak(s.say, files[s.id])).toFixed(3);
+    durations[s.id] = +(await speak(s.say, files[s.id], rate)).toFixed(3);
   }
   return { files, durations };
 }
@@ -141,6 +141,16 @@ export function writeCaptions(file, segments) {
   const ts = (s) => { const m = Math.floor(s / 60); return `${String(m).padStart(2, '0')}:${(s - m * 60).toFixed(3).padStart(6, '0')}`; };
   const cues = segments.map((s) => `${ts(s.voiceAt)} --> ${ts(Math.min(s.end - 0.05, s.voiceAt + s.voiceLen + 0.5))}\n${s.say}`);
   writeFileSync(file, `WEBVTT\n\n${cues.join('\n\n')}\n`);
+}
+
+/** SubRip captions (the format LinkedIn accepts for video subtitles). */
+export function writeSrt(file, segments) {
+  const ts = (x) => {
+    const ms = Math.round(x * 1000); const p = (n, w = 2) => String(n).padStart(w, '0');
+    return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`;
+  };
+  const cues = segments.map((s, i) => `${i + 1}\n${ts(s.voiceAt)} --> ${ts(Math.min(s.end - 0.05, s.voiceAt + s.voiceLen + 0.4))}\n${s.say}`);
+  writeFileSync(file, `${cues.join('\n\n')}\n`);
 }
 
 export { layout };
